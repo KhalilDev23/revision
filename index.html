@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduManager — Student Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">EduManager</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">&#9776;</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="students">
+        <span class="nav-icon">👥</span><span class="nav-label">Students</span>
+      </a>
+      <a href="#" class="nav-item" data-page="grades">
+        <span class="nav-icon">📝</span><span class="nav-label">Grades</span>
+      </a>
+      <a href="#" class="nav-item" data-page="attendance">
+        <span class="nav-icon">📅</span><span class="nav-label">Attendance</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="date-display" id="dateDisplay"></span>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Students</span>
+            </div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statPresent">0</span>
+              <span class="stat-label">Present Today</span>
+            </div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statAvg">—</span>
+              <span class="stat-label">Class Average</span>
+            </div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statFailing">0</span>
+              <span class="stat-label">Below Average</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Students</h2>
+              <button class="btn btn-sm btn-primary" data-page="students">View All</button>
+            </div>
+            <table class="table" id="recentStudentsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Average</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentStudentsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Grade Distribution</h2>
+            </div>
+            <div class="chart-container" id="gradeChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS PAGE -->
+      <section class="page" id="page-students">
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search students…" />
+          </div>
+          <div class="filter-group">
+            <select id="filterClass">
+              <option value="">All Classes</option>
+              <option value="10A">10A</option>
+              <option value="10B">10B</option>
+              <option value="11A">11A</option>
+              <option value="11B">11B</option>
+              <option value="12A">12A</option>
+              <option value="12B">12B</option>
+            </select>
+            <select id="filterStatus">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="addStudentBtn">+ Add Student</button>
+        </div>
+
+        <div class="card">
+          <table class="table" id="studentsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Email</th>
+                <th>Average</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+          <div class="table-footer">
+            <span id="tableInfo">Showing 0 students</span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRADES PAGE -->
+      <section class="page" id="page-grades">
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="gradesSearchInput" placeholder="Search student…" />
+          </div>
+          <select id="gradesFilterClass">
+            <option value="">All Classes</option>
+            <option value="10A">10A</option>
+            <option value="10B">10B</option>
+            <option value="11A">11A</option>
+            <option value="11B">11B</option>
+            <option value="12A">12A</option>
+            <option value="12B">12B</option>
+          </select>
+          <button class="btn btn-primary" id="addGradeBtn">+ Add Grade</button>
+        </div>
+        <div class="card">
+          <table class="table" id="gradesTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Score</th>
+                <th>Grade</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="gradesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ATTENDANCE PAGE -->
+      <section class="page" id="page-attendance">
+        <div class="toolbar">
+          <select id="attendanceFilterClass">
+            <option value="">All Classes</option>
+            <option value="10A">10A</option>
+            <option value="10B">10B</option>
+            <option value="11A">11A</option>
+            <option value="11B">11B</option>
+            <option value="12A">12A</option>
+            <option value="12B">12B</option>
+          </select>
+          <input type="date" id="attendanceDate" />
+          <button class="btn btn-primary" id="saveAttendanceBtn">💾 Save Attendance</button>
+        </div>
+        <div class="card">
+          <table class="table" id="attendanceTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Class</th>
+                <th>Present</th>
+                <th>Attendance Rate</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Add/Edit Student -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="studentModalTitle">Add Student</h2>
+        <button class="modal-close" id="closeStudentModal">&times;</button>
+      </div>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="studentId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="e.g. Alice" required />
+            <span class="field-error" id="firstNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="e.g. Johnson" required />
+            <span class="field-error" id="lastNameErr"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="alice@school.edu" required />
+            <span class="field-error" id="emailErr"></span>
+          </div>
+          <div class="form-group">
+            <label>Class <span class="required">*</span></label>
+            <select id="classSelect" required>
+              <option value="">— Select —</option>
+              <option value="10A">10A</option>
+              <option value="10B">10B</option>
+              <option value="11A">11A</option>
+              <option value="11B">11B</option>
+              <option value="12A">12A</option>
+              <option value="12B">12B</option>
+            </select>
+            <span class="field-error" id="classErr"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="statusSelect">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" placeholder="+1 555 000 0000" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelStudentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add/Edit Grade -->
+  <div class="modal-overlay" id="gradeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="gradeModalTitle">Add Grade</h2>
+        <button class="modal-close" id="closeGradeModal">&times;</button>
+      </div>
+      <form id="gradeForm" novalidate>
+        <input type="hidden" id="gradeId" />
+        <div class="form-group">
+          <label>Student <span class="required">*</span></label>
+          <select id="gradeStudentSelect" required>
+            <option value="">— Select Student —</option>
+          </select>
+          <span class="field-error" id="gradeStudentErr"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject <span class="required">*</span></label>
+            <select id="gradeSubject" required>
+              <option value="">— Select —</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="English">English</option>
+              <option value="History">History</option>
+              <option value="Geography">Geography</option>
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+              <option value="Art">Art</option>
+              <option value="Physical Education">Physical Education</option>
+            </select>
+            <span class="field-error" id="gradeSubjectErr"></span>
+          </div>
+          <div class="form-group">
+            <label>Score (0–100) <span class="required">*</span></label>
+            <input type="number" id="gradeScore" min="0" max="100" placeholder="e.g. 87" required />
+            <span class="field-error" id="gradeScoreErr"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="gradeDate" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelGradeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Grade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Student Detail -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="detailName">Student Details</h2>
+        <button class="modal-close" id="closeDetailModal">&times;</button>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Confirm Delete</h2>
+        <button class="modal-close" id="closeConfirmModal">&times;</button>
+      </div>
+      <p class="confirm-msg" id="confirmMsg">Are you sure you want to delete this record?</p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelConfirm">Cancel</button>
+        <button class="btn btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
